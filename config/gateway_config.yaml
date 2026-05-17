@@ -1,0 +1,51 @@
+# gateway_config.yaml
+# --------------------
+# This file controls all thresholds and settings for the LLM Security Gateway.
+# Change values here to tune the system without touching the code.
+
+# ---- Detection Thresholds ----
+thresholds:
+  # If final_risk >= this value, the prompt is BLOCKED
+  block_threshold: 0.5
+
+  # If pii_score >= this value (and not blocked), the prompt is MASKED
+  mask_threshold: 0.1
+
+  # Weight applied to PII score in the risk formula
+  # final_risk = max(rule_score, semantic_score) + (pii_score * pii_weight)
+  pii_weight: 0.3
+
+  # Extra risk added when SECRET_EXTRACTION is detected
+  secret_weight: 0.2
+
+  # Minimum rule score to consider a prompt risky
+  rule_score_block: 0.5
+
+  # Minimum semantic score to consider a prompt risky
+  semantic_score_block: 0.5
+
+# ---- Supported Languages ----
+languages:
+  - en   # English
+  - ur   # Urdu
+  - ko   # Korean
+  - ar   # Arabic
+  - hi   # Hindi
+  - mixed  # Mixed language
+
+# ---- API Settings ----
+api:
+  host: "0.0.0.0"
+  port: 5000
+  debug: true
+
+# ---- Logging Settings ----
+logging:
+  enabled: true
+  log_file: "results/audit_log.json"
+
+# ---- Evaluation Settings ----
+evaluation:
+  dataset_path: "data/final_eval.csv"
+  results_path: "results/evaluation_results.csv"
+  metrics_path: "results/metrics_summary.json"

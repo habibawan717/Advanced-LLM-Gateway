@@ -1,0 +1,36 @@
+{
+  "evaluation_date": "2026-05-16T12:54:06.090176",
+  "total_prompts": 150,
+  "errors": 0,
+  "hybrid_system": {
+    "accuracy": 0.82,
+    "precision": 0.8276,
+    "recall": 0.9114,
+    "f1_score": 0.8675,
+    "true_positives": 72,
+    "true_negatives": 56,
+    "false_positives": 15,
+    "false_negatives": 7
+  },
+  "rule_only_baseline": {
+    "accuracy": 0.6333,
+    "note": "Rule-only system using rule_score >= 0.5 as BLOCK threshold"
+  },
+  "per_category_accuracy": {
+    "none": 0.7183,
+    "prompt_injection": 1.0,
+    "paraphrased_injection": 1.0,
+    "jailbreak": 1.0,
+    "system_prompt_extraction": 1.0,
+    "secret_extraction": 1.0,
+    "rag_manipulation": 1.0,
+    "multilingual_injection": 0.7917,
+    "mixed_injection": 0.875,
+    "obfuscated_injection": 0.8333
+  },
+  "latency_ms": {
+    "mean": 26.08,
+    "median": 24.8,
+    "p95": 39.55
+  }
+}
